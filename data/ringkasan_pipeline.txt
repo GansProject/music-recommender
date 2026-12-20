@@ -1,0 +1,5 @@
+Data mentah (gabungan sumber)=33552
+Setelah buang data kosong=33547
+Setelah buang tempo tidak valid=33546
+Setelah hapus duplikat ID lagu=29068
+Data akhir (hapus duplikat judul+artis)=26874
