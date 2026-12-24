@@ -33,6 +33,20 @@ streamlit run app.py
 python -m pytest tests      # opsional (pip install -r requirements-dev.txt)
 ```
 
+## Data
+- `data/musik.csv`: data gabungan hasil `build_dataset.py` (26.874 lagu).
+- `data/lagu_indo.csv`: 719 lagu Indonesia hasil penyaringan dataset Kaggle (data mentahnya tidak disertakan karena berukuran besar).
+- *Spotify Songs*: diunduh otomatis oleh `build_dataset.py` dari proyek TidyTuesday (`rfordatascience/tidytuesday`, 2020-01-21).
+
+## Mereproduksi angka pada naskah
+```
+python build_dataset.py     # membangun data/musik.csv
+python -m pytest tests      # 17 tes otomatis
+python tuning_bobot.py      # pencarian bobot fitur (hasilnya = BOBOT pada recommender.py)
+python hitung_naskah.py     # seluruh angka evaluasi -> angka_naskah.json (butuh beberapa menit)
+python ukur_waktu.py        # waktu komputasi dan spesifikasi komputer
+```
+
 ## Hasil evaluasi (1.500 lagu acuan, k=10)
 | Metode | Genre@10 | Subgenre@10 | Keragaman artis |
 |---|---|---|---|
